@@ -44,6 +44,7 @@ from pathlib import Path
 
 WIND_FARMS = ("A", "B", "C")
 IGNORE_NORMAL = {"A": True, "B": False, "C": False}
+DEFAULT_WIND_COL = "Wind speed 1+2 (avg)"  # wind speed used for the operation filter of Wind Farm C
 DEFAULT_BASE_SEED = 42
 SEED_STRIDE = 1000  # one seed block per event, large enough for any number of runs
 
@@ -56,12 +57,12 @@ def _seed_for(base_seed: int, event_id: int, run: int) -> int:
 _STATE = {}
 
 
-def _event_rows(data_dir: Path):
+def _event_rows(data_dir: Path, wind_farms=WIND_FARMS):
     """Return a list of (event_id, wind_farm, dataset_file_size) tuples."""
     import pandas as pd
 
     rows = []
-    for wf in WIND_FARMS:
+    for wf in wind_farms:
         info = pd.read_csv(data_dir / f"Wind Farm {wf}" / "event_info.csv", sep=";")
         for event_id in info["event_id"].astype(int):
             path = data_dir / f"Wind Farm {wf}" / "datasets" / f"{event_id}.csv"
@@ -69,7 +70,7 @@ def _event_rows(data_dir: Path):
     return rows
 
 
-def _init_worker(data_dir, config_dir, results_dir, base_seed):
+def _init_worker(data_dir, config_dir, results_dir, base_seed, wind_col=DEFAULT_WIND_COL):
     """Initialise a worker: thread limits, seeds, configs and the dataset loader."""
     import tensorflow as tf
 
@@ -93,6 +94,7 @@ def _init_worker(data_dir, config_dir, results_dir, base_seed):
         FaultDetector=FaultDetector,
         results_dir=Path(results_dir),
         base_seed=base_seed,
+        wind_col=wind_col,
         cache={},
         completed={},
     )
@@ -112,7 +114,7 @@ def _prepare(event_id, wf):
     if wf == "C":
         # Apply status filtering based on wind speed and active power for Wind Farm C, as described in the paper.
         in_operation = (
-            x_train["Wind speed 1 (avg)"].between(3, 25)
+            x_train[_STATE["wind_col"]].between(3, 25)
             & (x_train["Active power HV grid (avg)"] >= 0.01)
         )
         y_train = y_train & in_operation
@@ -247,6 +249,14 @@ def main():
         "--recycle", type=int, default=50,
         help="Restart a worker after this many work units (0 = never).",
     )
+    parser.add_argument(
+        "--wind-col", default=DEFAULT_WIND_COL,
+        help="Wind speed column for the Wind Farm C operation filter, default: %(default)r.",
+    )
+    parser.add_argument(
+        "--wind-farms", nargs="+", default=list(WIND_FARMS), choices=WIND_FARMS,
+        help="Train only these wind farms, e.g. --wind-farms C.",
+    )
     parser.add_argument("--shard", type=int, default=0)
     parser.add_argument("--num-shards", type=int, default=1)
     parser.add_argument("--gather-only", action="store_true")
@@ -256,7 +266,7 @@ def main():
         _gather(args.results_dir, args.n_runs)
         return
 
-    rows = _event_rows(args.data_dir)
+    rows = _event_rows(args.data_dir, args.wind_farms)
     total_runs = len(rows) * args.n_runs
     runs_per_task = args.runs_per_task or max(
         1, min(args.n_runs, -(-total_runs // (2 * args.workers)))
@@ -278,7 +288,7 @@ def main():
     print(
         f"{len(tasks)} work units, {args.workers} workers, "
         f"{runs_per_task} run(s)/unit, {args.n_runs} runs, {len(rows)} events, "
-        f"base seed {args.base_seed}",
+        f"base seed {args.base_seed}, wind farms {args.wind_farms}, wind_col {args.wind_col!r}",
         flush=True,
     )
 
@@ -287,7 +297,7 @@ def main():
     with context.Pool(
         args.workers,
         initializer=_init_worker,
-        initargs=(str(args.data_dir), str(args.config_dir), str(args.results_dir), args.base_seed),
+        initargs=(str(args.data_dir), str(args.config_dir), str(args.results_dir), args.base_seed, args.wind_col),
         maxtasksperchild=args.recycle or None,
     ) as pool:
         for index, (event_id, n_done, seconds) in enumerate(
