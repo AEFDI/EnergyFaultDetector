@@ -1,0 +1,414 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Criticality and alarms &mdash; EnergyFaultDetector documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/sphinx_autodoc_typehints.css?v=057ac668" />
+      <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css" />
+
+  
+    <link rel="shortcut icon" href="_static/favicon.ico"/>
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=52b5c4e3"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="_static/copybutton.js?v=f281be69"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Advanced usage and customization" href="advanced_usage.html" />
+    <link rel="prev" title="Anomaly scores" href="anomaly_scores.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            EnergyFaultDetector
+              <img src="_static/logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Getting started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="usage_examples.html">Usage examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="quick_fault_detection.html">Quick fault detection (CLI)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="configuration.html">Configuration</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Models and methods</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="arcana.html">ARCANA: Root cause analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="care2compare_guide.html">CARE2Compare guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="care2compare_faq.html">CARE2Compare FAQ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="models_overview.html">Model overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sequence_models.html">Sequence models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sequence_models.html#sequence-to-one-models">Sequence-to-one models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sequence_models.html#sequence-to-sequence-models">Sequence-to-sequence models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="anomaly_scores.html">Anomaly scores</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Criticality and alarms</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#how-the-criticality-works">How the criticality works</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#deriving-alarms-with-calculate-alarms">Deriving alarms with <code class="docutils literal notranslate"><span class="pre">calculate_alarms</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#interpreting-criticality-raising-alarms">Interpreting criticality: raising alarms</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#choosing-a-threshold">Choosing a threshold</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#choosing-alarm-reset-time-minutes">Choosing <code class="docutils literal notranslate"><span class="pre">alarm_reset_time_minutes</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#alarm-event-output">Alarm event output</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#visualisation">Visualisation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#relation-to-evaluation-care-score">Relation to evaluation (CARE score)</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Advanced usage</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="advanced_usage.html">Advanced usage and customization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="logging.html">Logging Configuration</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="modules.html">The EnergyFaultDetector package</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">EnergyFaultDetector</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Criticality and alarms</li>
+  
+  
+  
+    
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/AEFDI/EnergyFaultDetector/blob/main/docs/criticality.rst" class="fa fa-github"> Edit on GitHub</a>
+      </li>
+  
+
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="criticality-and-alarms">
+<span id="criticality"></span><h1>Criticality and alarms<a class="headerlink" href="#criticality-and-alarms" title="Link to this heading"></a></h1>
+<p>The criticality is a cumulative counter derived from the point-wise anomaly predictions of a model. It is used to
+convert raw per-timestamp anomaly decisions into a <em>persistence-aware</em> signal, so that alarms are raised only when
+anomalous behaviour is sustained over time. This avoids raising unnecessary alarms for isolated anomalies caused by
+noise or by potential data-quality issues.</p>
+<p>The package provides two building blocks in <a class="reference internal" href="energy_fault_detector.utils.analysis.html#module-energy_fault_detector.utils.analysis" title="energy_fault_detector.utils.analysis"><code class="xref py py-mod docutils literal notranslate"><span class="pre">energy_fault_detector.utils.analysis</span></code></a>:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="energy_fault_detector.utils.analysis.html#energy_fault_detector.utils.analysis.calculate_criticality" title="energy_fault_detector.utils.analysis.calculate_criticality"><code class="xref py py-func docutils literal notranslate"><span class="pre">calculate_criticality</span></code></a> computes the raw
+criticality counter.</p></li>
+<li><p><a class="reference internal" href="energy_fault_detector.utils.analysis.html#energy_fault_detector.utils.analysis.calculate_alarms" title="energy_fault_detector.utils.analysis.calculate_alarms"><code class="xref py py-func docutils literal notranslate"><span class="pre">calculate_alarms</span></code></a> builds on it to derive
+<strong>alarm events</strong> (start, end, duration) from the criticality.</p></li>
+</ul>
+<p>Both are exposed on a prediction result:</p>
+<ul class="simple">
+<li><p><code class="xref py py-meth docutils literal notranslate"><span class="pre">FaultDetectionResult.criticality</span></code>
+returns only the criticality series (the basic counter, with an explicit <code class="docutils literal notranslate"><span class="pre">max_criticality</span></code>).</p></li>
+<li><p><code class="xref py py-meth docutils literal notranslate"><span class="pre">FaultDetectionResult.criticality_alarms</span></code>
+returns both the alarm events and the criticality series, with the threshold and reset window derived from the
+time frequency.</p></li>
+</ul>
+<section id="how-the-criticality-works">
+<h2>How the criticality works<a class="headerlink" href="#how-the-criticality-works" title="Link to this heading"></a></h2>
+<p>For every timestamp the counter is updated by one of three rules, depending on the predicted anomaly and on the
+operating status (<code class="docutils literal notranslate"><span class="pre">normal_idx</span></code>):</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 45.0%" />
+<col style="width: 20.0%" />
+<col style="width: 35.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Situation</p></th>
+<th class="head"><p>Change</p></th>
+<th class="head"><p>Reason</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Anomaly predicted, status normal</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">+1</span></code></p></td>
+<td><p>Sustained anomalous behaviour during normal operation increases criticality.</p></td>
+</tr>
+<tr class="row-odd"><td><p>No anomaly predicted, status normal</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">-1</span></code></p></td>
+<td><p>Normal behaviour decreases criticality again.</p></td>
+</tr>
+<tr class="row-even"><td><p>Any prediction, status <strong>not</strong> normal</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0</span></code></p></td>
+<td><p>Timestamps with non-normal status (maintenance, shutdown, …) are ignored.</p></td>
+</tr>
+</tbody>
+</table>
+<p>The counter is bounded below by <code class="docutils literal notranslate"><span class="pre">0</span></code> and above by <code class="docutils literal notranslate"><span class="pre">max_criticality</span></code>. If <code class="docutils literal notranslate"><span class="pre">normal_idx</span></code> is not provided, all
+timestamps are treated as normal operation.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The status information (normal_idx) can be used to ignore alarms which otherwise inflate the counter during periods in which anomalous
+behavior is not meaningful (e.g. during maintenance).</p>
+</div>
+</section>
+<section id="deriving-alarms-with-calculate-alarms">
+<h2>Deriving alarms with <code class="docutils literal notranslate"><span class="pre">calculate_alarms</span></code><a class="headerlink" href="#deriving-alarms-with-calculate-alarms" title="Link to this heading"></a></h2>
+<p><a class="reference internal" href="energy_fault_detector.utils.analysis.html#energy_fault_detector.utils.analysis.calculate_alarms" title="energy_fault_detector.utils.analysis.calculate_alarms"><code class="xref py py-func docutils literal notranslate"><span class="pre">calculate_alarms</span></code></a> computes the criticality and turns
+every timestamp at which the criticality reaches the threshold into an alarm. Contiguous alarm timestamps are
+aggregated into alarm events.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">energy_fault_detector.utils.analysis</span><span class="w"> </span><span class="kn">import</span> <span class="n">calculate_alarms</span>
+
+<span class="n">alarm_events</span><span class="p">,</span> <span class="n">criticality</span> <span class="o">=</span> <span class="n">calculate_alarms</span><span class="p">(</span>
+    <span class="n">anomalies</span><span class="p">,</span>                    <span class="c1"># pd.Series[bool] over time</span>
+    <span class="n">normal_idx</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>              <span class="c1"># optional pd.Series[bool], True = normal operation</span>
+    <span class="n">init_criticality</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>           <span class="c1"># starting value of the counter</span>
+    <span class="n">criticality_threshold</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>   <span class="c1"># None -&gt; derived from the time frequency (see below)</span>
+    <span class="n">alarm_reset_time_minutes</span><span class="o">=</span><span class="mi">60</span><span class="p">,</span>  <span class="c1"># reset window used to derive max_criticality</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">alarm_events</span></code> is a <code class="xref py py-class docutils literal notranslate"><span class="pre">pandas.DataFrame</span></code> with the columns <code class="docutils literal notranslate"><span class="pre">start</span></code>, <code class="docutils literal notranslate"><span class="pre">end</span></code> and <code class="docutils literal notranslate"><span class="pre">duration</span></code> (and an
+additional <code class="docutils literal notranslate"><span class="pre">group</span></code> column for a <code class="docutils literal notranslate"><span class="pre">MultiIndex</span></code>). <code class="docutils literal notranslate"><span class="pre">criticality</span></code> is the <code class="xref py py-class docutils literal notranslate"><span class="pre">pandas.Series</span></code> of the counter over
+time.</p>
+<p>If <code class="docutils literal notranslate"><span class="pre">criticality_threshold</span></code> is not given, it is derived from the time frequency of the data:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">criticality_threshold</span> <span class="pre">=</span> <span class="pre">int(1</span> <span class="pre">hour</span> <span class="pre">/</span> <span class="pre">time_frequency)</span></code> — the number of timestamps needed to accumulate one hour
+of anomalous behaviour.</p></li>
+<li><p>If the time frequency is larger than one hour (or cannot be inferred, e.g. for a <code class="docutils literal notranslate"><span class="pre">RangeIndex</span></code>), the threshold
+defaults to <code class="docutils literal notranslate"><span class="pre">1</span></code>.</p></li>
+</ul>
+<p><code class="docutils literal notranslate"><span class="pre">max_criticality</span></code> is derived from the threshold and <code class="docutils literal notranslate"><span class="pre">alarm_reset_time_minutes</span></code>, which has a default value of <code class="docutils literal notranslate"><span class="pre">60</span></code>:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">max_criticality</span> <span class="pre">=</span> <span class="pre">criticality_threshold</span> <span class="pre">+</span> <span class="pre">int(alarm_reset_time_minutes</span> <span class="pre">/</span> <span class="pre">time_frequency)</span></code></p></li>
+<li><p>If the time frequency is larger than <code class="docutils literal notranslate"><span class="pre">alarm_reset_time_minutes</span></code> (or cannot be inferred),
+<code class="docutils literal notranslate"><span class="pre">max_criticality</span> <span class="pre">=</span> <span class="pre">criticality_threshold</span> <span class="pre">+</span> <span class="pre">1</span></code>.</p></li>
+</ul>
+<p>The time frequency is inferred as the median difference between consecutive timestamps, using the datetime level of a
+<code class="docutils literal notranslate"><span class="pre">MultiIndex</span></code> when present. For MultiIndex data the criticality and the alarm events are computed independently per
+group (e.g. per asset).</p>
+<p>On a prediction result you can call the method directly. It returns the same <code class="docutils literal notranslate"><span class="pre">(alarm_events,</span> <span class="pre">criticality)</span></code> tuple:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">results</span> <span class="o">=</span> <span class="n">fault_detector</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">sensor_data</span><span class="o">=</span><span class="n">test_sensor_data</span><span class="p">)</span>
+
+<span class="n">alarm_events</span><span class="p">,</span> <span class="n">criticality</span> <span class="o">=</span> <span class="n">results</span><span class="o">.</span><span class="n">criticality_alarms</span><span class="p">()</span>   <span class="c1"># defaults derived from the data</span>
+<span class="n">alarm_events</span><span class="p">,</span> <span class="n">criticality</span> <span class="o">=</span> <span class="n">results</span><span class="o">.</span><span class="n">criticality_alarms</span><span class="p">(</span>
+    <span class="n">normal_idx</span><span class="o">=</span><span class="n">test_status</span><span class="p">,</span>
+    <span class="n">criticality_threshold</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span>
+    <span class="n">alarm_reset_time_minutes</span><span class="o">=</span><span class="mi">60</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>For the plain criticality counter (without alarm event detection) use the
+<code class="xref py py-meth docutils literal notranslate"><span class="pre">FaultDetectionResult.criticality</span></code>
+method, which returns only the <code class="docutils literal notranslate"><span class="pre">criticality</span></code> series:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">criticality</span> <span class="o">=</span> <span class="n">results</span><span class="o">.</span><span class="n">criticality</span><span class="p">(</span><span class="n">normal_idx</span><span class="o">=</span><span class="n">test_status</span><span class="p">,</span> <span class="n">max_criticality</span><span class="o">=</span><span class="mi">144</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="interpreting-criticality-raising-alarms">
+<h2>Interpreting criticality: raising alarms<a class="headerlink" href="#interpreting-criticality-raising-alarms" title="Link to this heading"></a></h2>
+<p>Criticality is interpreted relative to an application-specific <strong>criticality threshold</strong>:</p>
+<ul class="simple">
+<li><p>as long as <code class="docutils literal notranslate"><span class="pre">criticality</span> <span class="pre">&lt;</span> <span class="pre">threshold</span></code>, no alarm is raised,</p></li>
+<li><p>once <code class="docutils literal notranslate"><span class="pre">criticality</span> <span class="pre">&gt;=</span> <span class="pre">threshold</span></code>, an alarm is raised (the anomaly is treated as significant).</p></li>
+</ul>
+<p>Because the counter rises by one per anomalous timestamp, the threshold can be read as the minimum number of
+consecutive anomalous timestamps required to raise an alarm. With a fixed sampling frequency this corresponds directly
+to a time window:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>alarm_time_window = criticality_threshold * time_frequency
+</pre></div>
+</div>
+<p>For example, with a time frequency of <code class="docutils literal notranslate"><span class="pre">10</span> <span class="pre">minutes</span></code> and a criticality threshold of <code class="docutils literal notranslate"><span class="pre">6</span></code>:</p>
+<div class="math">
+<p><span class="math">6 \times 10\,\text{min} = 60\,\text{min}</span></p>
+</div><p>so at least <strong>one hour</strong> of anomalous behaviour is needed to trigger an alarm.</p>
+<p>The threshold therefore encodes two things at once:</p>
+<ul class="simple">
+<li><p><strong>How long</strong> anomalous behaviour must persist before it is considered actionable.</p></li>
+<li><p><strong>How tolerant</strong> the application is to occasional anomalies. A low threshold reacts quickly but will also alarm on
+isolated random anomalies; a high threshold is slower but more robust.</p></li>
+</ul>
+<section id="choosing-a-threshold">
+<h3>Choosing a threshold<a class="headerlink" href="#choosing-a-threshold" title="Link to this heading"></a></h3>
+<p>The correct threshold depends on the application context and on user expectations; there is no single default.
+Consider:</p>
+<ul class="simple">
+<li><p><strong>Time frequency</strong> of the data and the desired alarm latency. The same physical time window maps to different
+thresholds for different sampling rates.</p></li>
+<li><p><strong>Expected random anomalies</strong> from noise or data-quality problems. These can be estimated from real anomalies used
+for validation and/or from validation data with normal status: run the model on validation data known to be normal,
+observe how the criticality behaves, and choose a threshold that random fluctuations do not reach. The more
+(expected) spurious anomalies per unit of time, the higher the threshold should be.</p></li>
+<li><p><strong>Severity and cost</strong> of a missed fault versus a false alarm.</p></li>
+</ul>
+<p>A simple procedure:</p>
+<ol class="arabic simple">
+<li><p>Compute the criticality on validation data that has normal status.</p></li>
+<li><p>Observe the maximum criticality reached by random anomalies (noise / data quality).</p></li>
+<li><p>Set the threshold well above that level, and additionally require the desired minimum persistence time.</p></li>
+</ol>
+</section>
+<section id="choosing-alarm-reset-time-minutes">
+<h3>Choosing <code class="docutils literal notranslate"><span class="pre">alarm_reset_time_minutes</span></code><a class="headerlink" href="#choosing-alarm-reset-time-minutes" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">alarm_reset_time_minutes</span></code> controls how long it takes for an active alarm to be reset after the system returns to
+normal behaviour, by determining <code class="docutils literal notranslate"><span class="pre">max_criticality</span></code>. Once the counter has saturated at <code class="docutils literal notranslate"><span class="pre">max_criticality</span></code>, it must be
+decremented back below the threshold before the alarm is closed. Because the counter decreases by one per normal
+timestamp, the time to reset from saturation is at most:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>max_reset_time = (max_criticality - criticality_threshold) * time_frequency
+               = alarm_reset_time_minutes
+</pre></div>
+</div>
+<p>Continuing the example above (<code class="docutils literal notranslate"><span class="pre">10</span> <span class="pre">minutes</span></code> resolution) with a threshold of <code class="docutils literal notranslate"><span class="pre">6</span></code> and
+<code class="docutils literal notranslate"><span class="pre">alarm_reset_time_minutes</span> <span class="pre">=</span> <span class="pre">60</span></code>, <code class="docutils literal notranslate"><span class="pre">max_criticality</span></code> becomes <code class="docutils literal notranslate"><span class="pre">6</span> <span class="pre">+</span> <span class="pre">int(60</span> <span class="pre">/</span> <span class="pre">10)</span> <span class="pre">=</span> <span class="pre">12</span></code>:</p>
+<div class="math">
+<p><span class="math">(12 - 6) \times 10\,\text{min} = 60\,\text{min}</span></p>
+</div><p>so at most <strong>one hour</strong> of consecutive normal behaviour is needed for the counter to fall from saturation back below
+the threshold and for the alarm to close.</p>
+<p>Setting the reset time to at most <strong>1 hour</strong> or <strong>1 day</strong> is often a good default, depending on the application
+context and user preferences.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 20.0%" />
+<col style="width: 20.0%" />
+<col style="width: 20.0%" />
+<col style="width: 20.0%" />
+<col style="width: 20.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Time frequency</p></th>
+<th class="head"><p>Threshold</p></th>
+<th class="head"><p>Alarm needs</p></th>
+<th class="head"><p><code class="docutils literal notranslate"><span class="pre">max_criticality</span></code></p></th>
+<th class="head"><p>Alarm closes after</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>10 min</p></td>
+<td><p>6</p></td>
+<td><p>1 h anomalous</p></td>
+<td><p>12</p></td>
+<td><p>1 h normal (from saturation)</p></td>
+</tr>
+<tr class="row-odd"><td><p>10 min</p></td>
+<td><p>6</p></td>
+<td><p>1 h anomalous</p></td>
+<td><p>150</p></td>
+<td><p>~1 day normal (from saturation)</p></td>
+</tr>
+<tr class="row-even"><td><p>1 min</p></td>
+<td><p>60</p></td>
+<td><p>1 h anomalous</p></td>
+<td><p>1500</p></td>
+<td><p>~1 day normal (from saturation)</p></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The threshold and <code class="docutils literal notranslate"><span class="pre">max_criticality</span></code> are expressed in <em>number of timestamps</em>, not in physical time. When you
+change the time frequency of your data, recompute them so that the intended physical time windows are preserved.
+<code class="docutils literal notranslate"><span class="pre">calculate_alarms</span></code> does this automatically for the defaults.</p>
+</div>
+</section>
+<section id="alarm-event-output">
+<h3>Alarm event output<a class="headerlink" href="#alarm-event-output" title="Link to this heading"></a></h3>
+<p>Each alarm event contains the first and last timestamp at which the criticality was at or above the threshold:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">alarm_events</span><span class="p">,</span> <span class="n">criticality</span> <span class="o">=</span> <span class="n">calculate_alarms</span><span class="p">(</span>
+    <span class="n">anomalies</span><span class="p">,</span> <span class="n">criticality_threshold</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">alarm_reset_time_minutes</span><span class="o">=</span><span class="mi">60</span>
+<span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">alarm_events</span><span class="p">)</span>
+
+<span class="c1">#                 start                 end        duration</span>
+<span class="c1"># 0 2024-01-01 01:10:00 2024-01-01 03:10:00 0 days 02:00:00</span>
+</pre></div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">duration</span></code> is the difference between <code class="docutils literal notranslate"><span class="pre">end</span></code> and <code class="docutils literal notranslate"><span class="pre">start</span></code>. For a <code class="docutils literal notranslate"><span class="pre">MultiIndex</span></code> input an additional
+<code class="docutils literal notranslate"><span class="pre">group</span></code> column identifies the asset or device.</p>
+</section>
+</section>
+<section id="visualisation">
+<h2>Visualisation<a class="headerlink" href="#visualisation" title="Link to this heading"></a></h2>
+<p>Criticality can be plotted together with the anomaly score using
+<a class="reference internal" href="energy_fault_detector.utils.visualisation.html#energy_fault_detector.utils.visualisation.plot_score_with_threshold" title="energy_fault_detector.utils.visualisation.plot_score_with_threshold"><code class="xref py py-func docutils literal notranslate"><span class="pre">plot_score_with_threshold</span></code></a>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">energy_fault_detector.utils.visualisation</span><span class="w"> </span><span class="kn">import</span> <span class="n">plot_score_with_threshold</span>
+
+<span class="n">plot_score_with_threshold</span><span class="p">(</span>
+    <span class="n">model</span><span class="o">=</span><span class="n">fault_detector</span><span class="p">,</span>
+    <span class="n">data</span><span class="o">=</span><span class="n">test_sensor_data</span><span class="p">,</span>
+    <span class="n">normal_index</span><span class="o">=</span><span class="n">test_status</span><span class="p">,</span>
+    <span class="n">show_criticality</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+    <span class="n">criticality_threshold</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span>
+    <span class="n">alarm_reset_time_minutes</span><span class="o">=</span><span class="mi">60</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="relation-to-evaluation-care-score">
+<h2>Relation to evaluation (CARE score)<a class="headerlink" href="#relation-to-evaluation-care-score" title="Link to this heading"></a></h2>
+<p>The same criticality concept is used by the
+<a class="reference internal" href="energy_fault_detector.evaluation.care_score.html#energy_fault_detector.evaluation.care_score.CAREScore" title="energy_fault_detector.evaluation.care_score.CAREScore"><code class="xref py py-class docutils literal notranslate"><span class="pre">CAREScore</span></code></a> to decide whether a complete event is
+treated as detected: an event is classified as anomalous when its maximum criticality reaches
+<code class="docutils literal notranslate"><span class="pre">criticality_threshold</span></code>. See <a class="reference internal" href="care2compare_guide.html"><span class="doc">CARE2Compare guide</span></a> and <a class="reference internal" href="care2compare_faq.html"><span class="doc">CARE2Compare FAQ</span></a>. As with alarm raising, this
+threshold should be chosen based on the application context and time frequency, and tuned for the dataset at hand.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="anomaly_scores.html" class="btn btn-neutral float-left" title="Anomaly scores" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="advanced_usage.html" class="btn btn-neutral float-right" title="Advanced usage and customization" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Fraunhofer IEE.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
