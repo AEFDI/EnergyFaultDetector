@@ -25,6 +25,7 @@ dependencies = [
     "scipy>=1.11,<1.17",
     "tensorflow>=2.16,<2.19; python_version>='3.12'",
     "tensorflow>=2.15.1,<2.19; python_version<'3.12'",
+    "keras<3.16",  # Keras 3.16.0 cannot save models with numpy<2.0
     "pyyaml",
     "scikit-learn>=1.5.2,<=1.7.0",
     "pandas>=2.0,<3.0",
