@@ -69,19 +69,19 @@ class RMSEScore(AnomalyScore):
         check_is_fitted(self)
 
         if not hasattr(self, 'std_x_'):
-            # backward compat.
+            # backward compat.: models saved with scale=False have neither std_x_ nor mean_x_
             self.std_x_ = np.zeros(x.shape[1])
+            self.mean_x_ = np.zeros(x.shape[1])
 
-        x_ = x.copy()
         std_mask = self.std_x_ > 0
-        if np.all(std_mask):
-            x_ = (x - self.mean_x_) / self.std_x_
-        else:
-            logger.warning(f'The reconstruction error of the following features has a standard deviation of 0.0 and will not be scaled: {x_.columns[~std_mask]}.' \
-                                       f'Please check these features whether they are useful for anomaly detection or if they should be excluded.')
-            x_ = x.copy()
-            scaleable_features = x_.columns[std_mask]
-            x_[scaleable_features] = x_[scaleable_features] / self.std_x_[std_mask]
+        scale = self.std_x_.copy()
+        if not np.all(std_mask):
+            unscaled_features = x.columns[~std_mask] if isinstance(x, pd.DataFrame) else np.flatnonzero(~std_mask)
+            logger.warning(f'The reconstruction error of the following features has a standard deviation of 0.0 and will not be scaled: {unscaled_features}. ' \
+                           f'Please check these features whether they are useful for anomaly detection or if they should be excluded.')
+            scale[~std_mask] = 1.0  # center these features, but do not scale them
+
+        x_ = (x - self.mean_x_) / scale
         # replace possible inf values with 0
         x_[np.isinf(x_)] = 0
         return x_
